@@ -1097,3 +1097,70 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* ==========================================================================
+   2026 Mobile Component Responsive Overrides (<640px)
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* Modals as Full Screen Mobile Sheets */
+  .modal-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: var(--space-4) !important;
+  }
+  .modal-overlay {
+    padding: 0 !important;
+  }
+
+  /* Full Screen Mobile AI Side Panel */
+  .ai-panel {
+    width: 100% !important;
+    right: -100% !important;
+  }
+  .ai-panel.open {
+    right: 0 !important;
+  }
+
+  /* Mobile Search Dropdown */
+  .search-results-dropdown {
+    width: 94vw !important;
+    top: 115px !important;
+  }
+
+  /* Touch Friendly Workspace Tabs */
+  .workspace-tabs {
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+  }
+  .workspace-tab {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+  }
+
+  /* Node Actions visible by default on mobile touch */
+  .topic-item .node-actions {
+    opacity: 1 !important;
+  }
+
+  /* Mobile Timer Circle */
+  .timer-widget svg {
+    width: 200px !important;
+    height: 200px !important;
+  }
+  .timer-display {
+    font-size: 2rem !important;
+  }
+
+  /* Touch Targets min 44px */
+  button, .preset-pill, .icon-button, .nav-item {
+    min-height: 44px;
+  }
+}
+

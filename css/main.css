@@ -435,11 +435,14 @@ body::before {
 .stagger-4 { animation: fadeInUp 0.5s ease-out 0.4s both; }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Responsive Breakpoints & Mobile Optimization (2026 Mobile Standard)
    ========================================================================== */
 @media (max-width: 1024px) {
     .app-container {
         grid-template-columns: 80px 1fr;
+    }
+    .main-wrapper {
+        grid-column: 2;
     }
     .sidebar {
         width: 80px;
@@ -452,27 +455,58 @@ body::before {
     .nav-item {
         justify-content: center;
         padding: var(--space-3);
+        min-height: 48px;
     }
     .topbar {
-        padding: var(--space-4) var(--space-4);
+        padding: var(--space-3) var(--space-4);
+    }
+    .search-input-container {
+        width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .topbar {
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+    .user-greeting {
+        flex: 1;
+    }
+    .search-input-container {
+        width: 100%;
+        order: 3;
+        margin-top: var(--space-2);
     }
 }
 
 @media (max-width: 640px) {
     .app-container {
-        grid-template-columns: 1fr;
-        padding-bottom: 70px;
+        display: block;
+        padding-bottom: calc(75px + env(safe-area-inset-bottom, 0px));
+    }
+    .main-wrapper {
+        width: 100%;
+        margin-left: 0;
     }
     .sidebar {
+        position: fixed;
         top: auto;
         bottom: 0;
+        left: 0;
+        right: 0;
         width: 100%;
-        height: 70px;
+        height: calc(68px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: env(safe-area-inset-bottom, 0px);
         flex-direction: row;
         justify-content: space-around;
-        padding: 0;
+        align-items: center;
         border-right: none;
-        border-top: 1px solid var(--glass-border);
+        border-top: 1px solid var(--glass-border-hover);
+        background: rgba(12, 12, 22, 0.95);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        z-index: 10000;
     }
     .brand {
         display: none;
@@ -480,14 +514,37 @@ body::before {
     .nav-menu {
         flex-direction: row;
         width: 100%;
+        height: 68px;
         justify-content: space-around;
         align-items: center;
     }
+    .nav-item {
+        flex-direction: column;
+        gap: 2px;
+        padding: 6px 0;
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: var(--radius-sm);
+    }
+    .nav-text {
+        display: block !important;
+        font-size: 0.65rem;
+        font-weight: 500;
+    }
+    .nav-item .material-icons-round {
+        font-size: 1.3rem;
+    }
     .main-content {
-        grid-column: 1;
-        padding: var(--space-4);
+        padding: var(--space-3);
     }
     .overall-progress-container {
         display: none;
+    }
+    .topbar-actions {
+        gap: var(--space-2);
+    }
+    .streak-badge {
+        padding: 4px 8px;
+        font-size: 0.75rem;
     }
 }
