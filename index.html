@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zaid's PGDM Study Tracker</title>
+  <meta name="description" content="Personal PGDM Trimester I study progress tracker">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar glass">
+      <div class="brand heading-3">PGDM Tracker</div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="dashboard"><span class="material-icons-round">dashboard</span><span class="nav-text">Dashboard</span></button>
+        <button class="nav-item" data-view="syllabus"><span class="material-icons-round">menu_book</span><span class="nav-text">Syllabus</span></button>
+        <button class="nav-item" data-view="timer"><span class="material-icons-round">timer</span><span class="nav-text">Timer</span></button>
+        <button class="nav-item" data-view="study-log"><span class="material-icons-round">edit_note</span><span class="nav-text">Study Log</span></button>
+        <button class="nav-item" data-view="ai-assistant"><span class="material-icons-round">smart_toy</span><span class="nav-text">AI Assistant</span></button>
+        <button class="nav-item" data-view="reminders"><span class="material-icons-round">notifications_active</span><span class="nav-text">Reminders</span></button>
+        <button class="nav-item" data-view="achievements"><span class="material-icons-round">emoji_events</span><span class="nav-text">Achievements</span></button>
+        <button class="nav-item" data-view="trash"><span class="material-icons-round">delete</span><span class="nav-text">Trash</span></button>
+        <button class="nav-item" data-view="settings"><span class="material-icons-round">settings</span><span class="nav-text">Settings</span></button>
+      </nav>
+    </aside>
+
+    <!-- MAIN WRAPPER -->
+    <main class="main-wrapper">
+      <!-- TOPBAR -->
+      <header class="topbar glass">
+        <div class="greeting heading-4">Welcome back, Zaid</div>
+        <div class="topbar-actions">
+          <div class="search-bar">
+            <span class="material-icons-round">search</span>
+            <input type="text" placeholder="Search topics..." id="search-input">
+          </div>
+          <div class="overall-progress">
+            <span class="material-icons-round">trending_up</span>
+            <span id="topbar-progress">0%</span>
+          </div>
+          <div class="streak-badge status-badge">
+            <span class="material-icons-round" style="color: #ff9800;">local_fire_department</span>
+            <span id="topbar-streak">0 Days</span>
+          </div>
+          <button class="icon-button" id="btn-undo"><span class="material-icons-round">undo</span></button>
+          <button class="icon-button" id="btn-redo"><span class="material-icons-round">redo</span></button>
+          <button class="icon-button" id="btn-notification-bell"><span class="material-icons-round">notifications</span></button>
+        </div>
+      </header>
+
+      <div class="main-content">
+        <!-- VIEW 1: DASHBOARD -->
+        <section class="view-section active" id="view-dashboard">
+          <!-- Row 1: 4 stat-cards -->
+          <div class="dashboard-grid row-1">
+            <div class="stat-card glass">
+              <div class="icon-area"><span class="material-icons-round">pie_chart</span></div>
+              <div class="stat-info">
+                <div class="caption">Overall Progress</div>
+                <div class="heading-3" id="stat-progress">0%</div>
+                <div class="progress-bar-container"><div class="progress-bar" id="stat-progress-bar" style="width: 0%;"></div></div>
+              </div>
+            </div>
+            <div class="stat-card glass">
+              <div class="icon-area"><span class="material-icons-round">local_fire_department</span></div>
+              <div class="stat-info">
+                <div class="caption">Current Streak</div>
+                <div class="heading-3" id="stat-streak">0 Days</div>
+                <div class="caption" id="stat-streak-best">Best: 0 Days</div>
+              </div>
+            </div>
+            <div class="stat-card glass">
+              <div class="icon-area"><span class="material-icons-round">schedule</span></div>
+              <div class="stat-info">
+                <div class="caption">Hours Today</div>
+                <div class="heading-3" id="stat-hours">0h 0m</div>
+                <div class="caption" id="stat-target-hours">Target: 4h</div>
+              </div>
+            </div>
+            <div class="stat-card glass">
+              <div class="icon-area"><span class="material-icons-round">task_alt</span></div>
+              <div class="stat-info">
+                <div class="caption">Topics Completed</div>
+                <div class="heading-3" id="stat-topics">0</div>
+                <div class="caption" id="stat-topics-remaining">0 remaining</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Row 2: Exam countdown banner -->
+          <div class="exam-countdown-banner glass" id="exam-countdown">
+            <div class="heading-4">Trimester 1 Exams</div>
+            <div class="countdown-blocks" id="countdown-blocks">
+              <!-- dynamically filled -->
+            </div>
+            <div class="caption" id="pace-text">Keep up the good pace!</div>
+          </div>
+          
+          <!-- Row 3: Smart widgets (2 col) -->
+          <div class="dashboard-grid row-3">
+            <div class="widget glass">
+              <div class="heading-4">Weak Topics</div>
+              <ul id="weak-topics-list"></ul>
+            </div>
+            <div class="widget glass">
+              <div class="heading-4">Revision Due</div>
+              <ul id="revision-due-list"></ul>
+            </div>
+            <div class="widget glass">
+              <div class="heading-4">Recent Activity</div>
+              <ul id="recent-activity-list"></ul>
+            </div>
+            <div class="widget glass">
+              <div class="heading-4">Weekly Goal</div>
+              <div id="weekly-goal-progress"></div>
+            </div>
+          </div>
+          
+          <!-- Row 4: Course cards grid -->
+          <div class="heading-4">Courses Overview</div>
+          <div class="course-cards-grid" id="course-cards-grid">
+            <!-- Dynamically populated -->
+          </div>
+          
+          <!-- Row 5: Study heatmap -->
+          <div class="heading-4">Study Heatmap</div>
+          <div class="study-heatmap-container glass">
+            <div id="study-heatmap-grid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: SYLLABUS -->
+        <section class="view-section" id="view-syllabus">
+          <div class="syllabus-header">
+            <div class="course-tabs" id="course-tabs">
+              <!-- Dynamically filled -->
+            </div>
+            <button class="btn-primary" id="btn-add-topic"><span class="material-icons-round">add</span> Add Topic</button>
+          </div>
+          <div class="syllabus-tree-container glass" id="syllabus-tree-container">
+            <!-- Dynamically filled -->
+          </div>
+        </section>
+
+        <!-- VIEW 3: TIMER -->
+        <section class="view-section" id="view-timer">
+          <div class="timer-container glass">
+            <div class="timer-presets">
+              <button class="preset-pill" data-preset="pomodoro">Pomodoro (25m)</button>
+              <button class="preset-pill" data-preset="long">Long Focus (50m)</button>
+              <button class="preset-pill" data-preset="marathon">Marathon (90m)</button>
+            </div>
+            <div class="timer-svg-container">
+              <svg viewBox="0 0 250 250" class="timer-svg">
+                <circle cx="125" cy="125" r="110" class="timer-bg"></circle>
+                <circle cx="125" cy="125" r="110" class="timer-ring" id="timer-ring"></circle>
+              </svg>
+              <div class="timer-text-overlay">
+                <div class="heading-3" id="timer-display">25:00</div>
+                <div class="caption" id="timer-status">Ready to focus</div>
+              </div>
+            </div>
+            <div class="timer-controls">
+              <button class="icon-button btn-primary" id="btn-timer-play"><span class="material-icons-round">play_arrow</span></button>
+              <button class="icon-button" id="btn-timer-stop"><span class="material-icons-round">stop</span></button>
+              <button class="icon-button" id="btn-timer-reset"><span class="material-icons-round">restart_alt</span></button>
+            </div>
+            <div class="timer-stats">
+              <div class="caption" id="timer-sessions">Sessions: 0</div>
+              <div class="caption" id="timer-today">Focused Today: 0h 0m</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: STUDY LOG -->
+        <section class="view-section" id="view-study-log">
+          <div class="log-form-container glass">
+            <div class="heading-4">Log Study Session</div>
+            <div class="form-group">
+              <label>Hours Studied</label>
+              <input type="number" id="log-hours" step="0.25" min="0">
+            </div>
+            <div class="form-group">
+              <label>Focus Quality (1-10): <span id="log-focus-value">5</span></label>
+              <input type="range" id="log-focus" min="1" max="10" value="5">
+            </div>
+            <div class="form-group">
+              <label>Reflection</label>
+              <textarea id="log-reflection" rows="3" placeholder="What did you learn?"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Mood</label>
+              <div class="mood-picker">
+                <button class="preset-pill" data-mood="great">Great</button>
+                <button class="preset-pill" data-mood="good">Good</button>
+                <button class="preset-pill" data-mood="okay">Okay</button>
+                <button class="preset-pill" data-mood="tired">Tired</button>
+                <button class="preset-pill" data-mood="stressed">Stressed</button>
+              </div>
+            </div>
+            <button class="btn-primary" id="btn-save-log">Save Log</button>
+          </div>
+          <div class="log-history glass">
+            <div class="heading-4">Recent Logs</div>
+            <div id="log-history-container"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: AI ASSISTANT -->
+        <section class="view-section" id="view-ai-assistant">
+          <div class="ai-config glass">
+            <div class="heading-4">AI Configuration</div>
+            <div class="form-group">
+              <label>API Key</label>
+              <input type="password" id="ai-api-key" placeholder="Enter Gemini/OpenAI API Key">
+            </div>
+            <div class="ai-actions">
+              <button class="btn-primary" id="btn-save-api-key">Save Key</button>
+              <button class="btn-primary" id="btn-validate-api-key">Validate</button>
+            </div>
+            <div class="caption" id="api-key-status">Status: Not configured</div>
+          </div>
+          <div class="ai-quick-actions glass">
+            <div class="heading-4">Quick Actions</div>
+            <button class="preset-pill" data-ai-action="explain">Explain Topic</button>
+            <button class="preset-pill" data-ai-action="quiz">Generate Quiz</button>
+            <button class="preset-pill" data-ai-action="schedule">Suggest Schedule</button>
+          </div>
+          <div class="ai-main glass">
+            <div class="ai-response-area" id="ai-response-area"></div>
+            <div class="ai-input-group">
+              <input type="text" id="ai-question-input" placeholder="Ask AI...">
+              <button class="icon-button btn-primary" id="btn-ai-ask"><span class="material-icons-round">send</span></button>
+            </div>
+          </div>
+          <div class="ai-quiz-container glass" id="quiz-container" style="display:none;">
+            <div class="heading-4">Quiz</div>
+            <div id="quiz-questions"></div>
+            <button class="btn-primary" id="btn-submit-quiz">Submit Quiz</button>
+            <div id="quiz-results"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: REMINDERS -->
+        <section class="view-section" id="view-reminders">
+          <div class="exam-date-config glass">
+            <div class="heading-4">Exam Date Configuration</div>
+            <div class="form-group">
+              <input type="date" id="exam-date-input">
+            </div>
+            <div class="actions">
+              <button class="btn-primary" id="btn-save-exam-date">Save Date</button>
+              <button class="icon-button" id="btn-clear-exam-date"><span class="material-icons-round">clear</span></button>
+            </div>
+          </div>
+          <div class="reminder-form glass">
+            <div class="heading-4">Add Reminder</div>
+            <div class="form-group">
+              <input type="time" id="reminder-time">
+              <input type="text" id="reminder-label" placeholder="Reminder Label">
+            </div>
+            <div class="reminder-days">
+              <button class="preset-pill" data-day="0">S</button>
+              <button class="preset-pill" data-day="1">M</button>
+              <button class="preset-pill" data-day="2">T</button>
+              <button class="preset-pill" data-day="3">W</button>
+              <button class="preset-pill" data-day="4">T</button>
+              <button class="preset-pill" data-day="5">F</button>
+              <button class="preset-pill" data-day="6">S</button>
+            </div>
+            <button class="btn-primary" id="btn-add-reminder">Add Reminder</button>
+          </div>
+          <div class="reminders-list glass">
+            <div class="heading-4">Your Reminders</div>
+            <div id="reminders-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: ACHIEVEMENTS -->
+        <section class="view-section" id="view-achievements">
+          <div class="achievements-stats glass">
+            <div class="stat-item">
+              <div class="caption">Total Hours</div>
+              <div class="heading-3" id="stat-total-hours">0</div>
+            </div>
+            <div class="stat-item">
+              <div class="caption">Longest Streak</div>
+              <div class="heading-3" id="stat-longest-streak">0</div>
+            </div>
+            <div class="stat-item">
+              <div class="caption">Achievements Unlocked</div>
+              <div class="heading-3" id="stat-achievements-count">0</div>
+            </div>
+          </div>
+          <div class="achievements-grid glass" id="achievements-grid">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+
+        <!-- VIEW 8: TRASH (NEW) -->
+        <section class="view-section" id="view-trash">
+          <div class="trash-header glass">
+            <div class="heading-4">Trash (<span id="trash-count">0</span> items)</div>
+            <div class="trash-filters">
+              <button class="preset-pill active" data-trash-filter="all">All</button>
+              <button class="preset-pill" data-trash-filter="topics">Topics</button>
+              <button class="preset-pill" data-trash-filter="logs">Logs</button>
+            </div>
+            <button class="btn-primary" id="btn-empty-trash"><span class="material-icons-round">delete_forever</span> Empty Trash</button>
+          </div>
+          <div class="trash-items-container glass" id="trash-items-container">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+
+        <!-- VIEW 9: SETTINGS -->
+        <section class="view-section" id="view-settings">
+          <div class="settings-card glass">
+            <div class="heading-4">Profile Settings</div>
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" id="settings-name" placeholder="Your Name">
+            </div>
+            <div class="form-group">
+              <label>Daily Target Hours</label>
+              <input type="number" id="settings-target-hours" min="1" max="24" step="0.5">
+            </div>
+            <button class="btn-primary" id="btn-save-settings">Save Settings</button>
+          </div>
+          
+          <div class="settings-card glass">
+            <div class="heading-4">Data Management</div>
+            <div class="data-actions">
+              <button class="btn-primary" id="btn-export-data"><span class="material-icons-round">download</span> Export Data</button>
+              <div class="file-input-wrapper">
+                <input type="file" id="import-file-input" accept=".json">
+                <label for="import-file-input" class="btn-primary"><span class="material-icons-round">upload</span> Import Data</label>
+              </div>
+              <button class="btn-primary" id="btn-reset-data" style="background-color: hsl(0,85%,60%);"><span class="material-icons-round">warning</span> Reset All Data</button>
+            </div>
+          </div>
+
+          <div class="settings-card glass">
+            <div class="heading-4">Storage Info</div>
+            <div class="caption" id="storage-health-info">Calculating storage...</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- TOPIC WORKSPACE MODAL (full overlay) -->
+  <div class="modal-overlay" id="topic-workspace-modal" style="display: none;">
+    <div class="modal-content glass" style="max-width:800px; max-height:90vh; overflow-y:auto; padding: 24px;">
+      <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2 id="workspace-topic-name" class="heading-3">Topic Name</h2>
+        <button class="icon-button" id="btn-close-workspace"><span class="material-icons-round">close</span></button>
+      </div>
+      <!-- Tabs: Details | Notes | Memory | Feedback | Comments -->
+      <div class="workspace-tabs" id="workspace-tabs" style="display:flex; gap:8px; margin-bottom:16px;">
+        <button class="preset-pill active" data-tab="details">Details</button>
+        <button class="preset-pill" data-tab="notes">Notes</button>
+        <button class="preset-pill" data-tab="memory">Memory</button>
+        <button class="preset-pill" data-tab="feedback">Feedback</button>
+        <button class="preset-pill" data-tab="comments">Comments</button>
+      </div>
+      <!-- Tab content panels -->
+      <div class="workspace-panel active" id="tab-details">
+        <div class="form-group">
+          <label>Status</label>
+          <select id="ws-status" class="glass">
+            <option value="not-started">Not Started</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>Completion (%)</label>
+          <input type="range" id="ws-completion" min="0" max="100" value="0">
+        </div>
+        
+        <div class="form-group">
+          <label>Confidence (%): <span id="ws-confidence-value">0</span></label>
+          <input type="range" id="ws-confidence" min="0" max="100" value="0">
+        </div>
+        
+        <div class="form-group">
+          <label>Understanding (%): <span id="ws-understanding-value">0</span></label>
+          <input type="range" id="ws-understanding" min="0" max="100" value="0">
+        </div>
+
+        <div class="form-group">
+          <label>Difficulty</label>
+          <select id="ws-difficulty" class="glass">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Priority</label>
+          <select id="ws-priority" class="glass">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Estimated Time (h)</label>
+          <input type="number" id="ws-estimated-time" step="0.5" min="0">
+        </div>
+
+        <div class="form-group">
+          <label>Actual Time (h)</label>
+          <input type="number" id="ws-actual-time" step="0.5" min="0">
+        </div>
+
+        <div class="revision-info glass" style="margin-top:16px; padding:12px;">
+          <div class="caption">Revision Count: <span id="ws-revision-count">0</span></div>
+          <div class="caption">Last Revision: <span id="ws-last-revision">-</span></div>
+          <div class="caption">Next Revision: <span id="ws-next-revision">-</span></div>
+          <button class="btn-primary" id="btn-mark-revised" style="margin-top:8px;">Mark Revised Today</button>
+        </div>
+      </div>
+      <div class="workspace-panel" id="tab-notes" style="display:none;">
+        <button class="btn-primary" id="btn-toggle-preview" style="margin-bottom:8px;">Toggle Preview</button>
+        <textarea id="ws-notes-editor" rows="10" placeholder="Write markdown notes..." style="width:100%;"></textarea>
+        <div id="ws-notes-preview" class="glass" style="display:none; min-height:200px; padding:12px;"></div>
+      </div>
+      <div class="workspace-panel" id="tab-memory" style="display:none;">
+        <textarea id="ws-memory-editor" rows="10" placeholder="Memory techniques/mnemonics..." style="width:100%;"></textarea>
+      </div>
+      <div class="workspace-panel" id="tab-feedback" style="display:none;">
+        <textarea id="ws-feedback-editor" rows="10" placeholder="Feedback and reflections on this topic..." style="width:100%;"></textarea>
+      </div>
+      <div class="workspace-panel" id="tab-comments" style="display:none;">
+        <div class="form-group" style="display:flex; gap:8px;">
+          <input type="text" id="ws-comment-input" placeholder="Add a comment..." style="flex:1;">
+          <button class="btn-primary" id="btn-add-comment">Post</button>
+        </div>
+        <div id="ws-comments-timeline" class="glass" style="min-height:200px; padding:12px; margin-top:8px;"></div>
+      </div>
+      <div class="modal-footer" style="margin-top:24px; text-align:right;">
+        <button class="btn-primary" id="btn-save-workspace">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH RESULTS DROPDOWN -->
+  <div class="search-results-dropdown glass" id="search-results-dropdown" style="display:none;"></div>
+
+  <!-- CONTEXT MENU -->
+  <div class="context-menu glass" id="context-menu" style="display:none;">
+    <button data-action="open" class="preset-pill"><span class="material-icons-round">open_in_new</span> Open</button>
+    <button data-action="rename" class="preset-pill"><span class="material-icons-round">edit</span> Rename</button>
+    <button data-action="add-child" class="preset-pill"><span class="material-icons-round">add</span> Add Topic</button>
+    <button data-action="move-up" class="preset-pill"><span class="material-icons-round">arrow_upward</span> Move Up</button>
+    <button data-action="move-down" class="preset-pill"><span class="material-icons-round">arrow_downward</span> Move Down</button>
+    <hr>
+    <button data-action="delete" class="preset-pill" style="color:hsl(0,85%,60%);"><span class="material-icons-round">delete</span> Delete</button>
+  </div>
+
+  <!-- AI SIDE PANEL -->
+  <div class="ai-panel glass" id="ai-side-panel" style="display:none;">
+    <div class="ai-panel-header" style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="heading-4">AI Study Assistant</span>
+      <button class="icon-button" id="btn-close-ai-panel"><span class="material-icons-round">close</span></button>
+    </div>
+    <div class="ai-chat-area" id="ai-chat-area" style="flex:1; overflow-y:auto; margin:16px 0;"></div>
+    <div class="ai-input-area">
+      <div class="ai-input-box" style="display:flex; gap:8px;">
+        <input type="text" id="ai-panel-input" placeholder="Ask anything..." style="flex:1;">
+        <button class="icon-button btn-primary" id="btn-ai-panel-send"><span class="material-icons-round">send</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- MODAL OVERLAY (generic reusable) -->
+  <div class="modal-overlay" id="modal-overlay" style="display:none;">
+    <div class="modal-content glass" id="modal-content"></div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/error-boundary.js"></script>
+  <script src="js/data-validator.js"></script>
+  <script src="js/undo-manager.js"></script>
+  <script src="js/trash-manager.js"></script>
+  <script src="js/syllabus-data.js"></script>
+  <script src="js/app-state.js"></script>
+  <script src="js/search-engine.js"></script>
+  <script src="js/analytics-engine.js"></script>
+  <script src="js/ai-service.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
